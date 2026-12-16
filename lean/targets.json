@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-061628-A11A-EqualityInSteinitzFaceBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "cd46a7ed23f001e2dfe3961f4239e0a6c36f6b6bf8a3bc5348757f84676a26e3",
+      "source": {
+        "revision": "2b64a88095db7935f8f8bfd407ad53622cc087f0",
+        "path": "README.md",
+        "sha256": "b2f3ac7555b2a33464188d242fd6ed34dd58a6c363e9913b15320042e950729b",
+        "authors": [
+          "Ernst Steinitz"
+        ],
+        "locator": "Open Problem Garden, node 316, Discussion, two cases of equality",
+        "prior_credit": "Ziegler attributes the extremal cases to Ernst Steinitz. The Garden states the two implications in the forward direction."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a convex three-polytope with $v$ vertices and $f$ facets, triangular facets throughout imply $f+4=2v$. Degree three at every vertex implies $v+4=2f$.",
+          "title": "Equality in the two face bounds for three-polytopes",
+          "value": "The hypotheses describe actual incidences within one polytope. The conclusions identify which of the two bounds is attained."
+        },
+        "zh": {
+          "statement": "设凸三维多胞体有 $v$ 个顶点、$f$ 个面。若各面都是三角形，则 $f+4=2v$。若各顶点的度均为三，则 $v+4=2f$。",
+          "title": "三维多胞体两条面数界的等号情形",
+          "value": "条件描述同一个多胞体中的关联关系，结论判定哪条界取等号。"
+        }
+      }
+    }
+  }
 }
