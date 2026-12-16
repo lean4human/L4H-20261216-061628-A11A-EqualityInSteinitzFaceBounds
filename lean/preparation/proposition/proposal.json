@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "all faces triangles",
+      "id": "triangle",
+      "lean_fragment": "∀ F ∈ faces316 S 2, incident316 S F 0 = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all vertices of degree 3",
+      "id": "degree",
+      "lean_fragment": "∀ V ∈ faces316 S 0, incident316 S V 1 = 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "tight for simplicial",
+      "id": "first",
+      "lean_fragment": "f316 S 2 + 4 = 2 * f316 S 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "simple (all vertices of degree 3)",
+      "id": "second",
+      "lean_fragment": "f316 S 0 + 4 = 2 * f316 S 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-2b64a88095db7935f8f8bfd407ad53622cc087f0",
+  "reading": {
+    "en": {
+      "contribution": "The hypotheses describe actual incidences within one polytope. The conclusions identify which of the two bounds is attained.",
+      "credit": "Ziegler attributes the extremal cases to Ernst Steinitz. The Garden states the two implications in the forward direction.",
+      "motivation": "Counting edge ends or edge sides twice gives two different ways to use Euler’s relation.",
+      "statement": "For a convex three-polytope with $v$ vertices and $f$ facets, triangular facets throughout imply $f+4=2v$. Degree three at every vertex implies $v+4=2f$.",
+      "title": "Equality in the two face bounds for three-polytopes"
+    },
+    "zh": {
+      "contribution": "条件描述同一个多胞体中的关联关系，结论判定哪条界取等号。",
+      "credit": "Ziegler 将极值情形归于 Ernst Steinitz。题库列出了两个正向推论。",
+      "motivation": "分别对边的端点和边的两侧计数，就能以两种方式运用欧拉公式。",
+      "statement": "设凸三维多胞体有 $v$ 个顶点、$f$ 个面。若各面都是三角形，则 $f+4=2v$。若各顶点的度均为三，则 $v+4=2f$。",
+      "title": "三维多胞体两条面数界的等号情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-061628-A11A-EqualityInSteinitzFaceBounds",
+  "review_scope": {
+    "boundary_cases": "The two antecedents can hold together.",
+    "correspondence": {
+      "conclusion": "All triangular facets imply the first equality. Degree three throughout implies the second.",
+      "correspondence": "Incidence is comparability. The two dimensions differ, so only the lower dimensional face can lie in the higher one.",
+      "definitions": "A face is represented by the full subset of generators on a supporting plane. Every proper face of a polytope is exposed. Its generators span that face by convex combinations, so distinct faces give distinct subsets even with redundant generators. The dimension is the dimension of the span of differences. A vertex is a zero-dimensional face. In dimension three facets have dimension two and edges dimension one.",
+      "hypotheses": "The two implications are independent.",
+      "reviewer": "site-review-fH8TzWiu4kqWjg8hPEW_VVHcCEJR1UZfXK8bOPE37Pg",
+      "scope": "The reference to Euler identifies the first equation in the preceding point.",
+      "source_statement": "For a convex three-polytope with $v$ vertices and $f$ facets, triangular facets throughout imply $f+4=2v$. Degree three at every vertex implies $v+4=2f$."
+    },
+    "dependencies": "Face incidence is inclusion of supporting traces.",
+    "domains": "Convex three-polytopes with no restriction on generator redundancy.",
+    "nonvacuity": "The tetrahedron attains both bounds. The cube has degree three everywhere.",
+    "preparer": "site-publication-2b64a88095db7935f8f8bfd407ad53622cc087f0",
+    "reviewer": "site-review-fH8TzWiu4kqWjg8hPEW_VVHcCEJR1UZfXK8bOPE37Pg",
+    "source_sha256": "b2f3ac7555b2a33464188d242fd6ed34dd58a6c363e9913b15320042e950729b",
+    "target_digest": "cd46a7ed23f001e2dfe3961f4239e0a6c36f6b6bf8a3bc5348757f84676a26e3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ernst Steinitz"
+    ],
+    "locator": "Open Problem Garden, node 316, Discussion, two cases of equality",
+    "path": "README.md",
+    "prior_credit": "Ziegler attributes the extremal cases to Ernst Steinitz. The Garden states the two implications in the forward direction.",
+    "revision": "2b64a88095db7935f8f8bfd407ad53622cc087f0",
+    "sha256": "b2f3ac7555b2a33464188d242fd6ed34dd58a6c363e9913b15320042e950729b"
+  },
+  "source_digest": "b2f3ac7555b2a33464188d242fd6ed34dd58a6c363e9913b15320042e950729b",
+  "sources": {
+    "README.md": {
+      "sha256": "b2f3ac7555b2a33464188d242fd6ed34dd58a6c363e9913b15320042e950729b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs\nimport Mathlib.LinearAlgebra.Dimension.Finrank\n\nabbrev Pt316 (d : ℕ) := Fin d → ℝ\n\nnoncomputable def dim316 {d : ℕ} (S : Finset (Pt316 d)) : ℕ :=\n  Module.finrank ℝ (vectorSpan ℝ (S : Set (Pt316 d)))\n\ndef supporting316 {d : ℕ} (S T : Finset (Pt316 d)) : Prop :=\n  T.Nonempty ∧ ∃ L : Pt316 d →ₗ[ℝ] ℝ, ∃ a : ℝ,\n    (∀ x ∈ S, L x ≤ a) ∧ ∀ x ∈ S, (x ∈ T ↔ L x = a)\n\nnoncomputable def faces316 {d : ℕ} (S : Finset (Pt316 d)) (k : ℕ) :\n    Finset (Finset (Pt316 d)) := by\n  classical\n  exact S.powerset.filter fun T => supporting316 S T ∧ dim316 T = k\n\nnoncomputable def f316 {d : ℕ} (S : Finset (Pt316 d)) (k : ℕ) : ℕ :=\n  (faces316 S k).card\n\nnoncomputable def incident316 {d : ℕ} (S T : Finset (Pt316 d)) (k : ℕ) : ℕ := by\n  classical\n  exact ((faces316 S k).filter fun U => U ⊆ T ∨ T ⊆ U).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ S : Finset (Pt316 3), dim316 S = 3 →\n    ((∀ F ∈ faces316 S 2, incident316 S F 0 = 3) →\n      f316 S 2 + 4 = 2 * f316 S 0) ∧\n    ((∀ V ∈ faces316 S 0, incident316 S V 1 = 3) →\n      f316 S 0 + 4 = 2 * f316 S 2)",
+    "state": "preparing",
+    "target_digest": "cd46a7ed23f001e2dfe3961f4239e0a6c36f6b6bf8a3bc5348757f84676a26e3"
+  },
+  "target_id": "proposition"
+}
