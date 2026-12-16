@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cube meets the degree condition while its square facets violate triangularity.",
+      "clause": "triangle",
+      "conclusion": "Counting edge incidences twice gives three times the facet count for triangular facets and three times the vertex count for cubic graphs.",
+      "definitions": "Each two dimensional face has exactly three incident vertices.",
+      "dependencies": "The incidence filter compares nested exposed faces in the original hull.",
+      "hypotheses": "Triangular facets and degree three vertices are separate hypotheses.",
+      "nonvacuity": "A coordinate simplex gives an actual hull with full affine dimension.",
+      "quantifiers": "Both implications apply separately to every solid three dimensional hull.",
+      "scope_and_credit": "The first section of math/0204007v3 lists the same equality directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cube meets the degree condition while its square facets violate triangularity.",
+      "clause": "degree",
+      "conclusion": "Counting edge incidences twice gives three times the facet count for triangular facets and three times the vertex count for cubic graphs.",
+      "definitions": "Each vertex has precisely three incident edges in the second implication.",
+      "dependencies": "The incidence filter compares nested exposed faces in the original hull.",
+      "hypotheses": "Triangular facets and degree three vertices are separate hypotheses.",
+      "nonvacuity": "A coordinate simplex gives an actual hull with full affine dimension.",
+      "quantifiers": "Both implications apply separately to every solid three dimensional hull.",
+      "scope_and_credit": "The first section of math/0204007v3 lists the same equality directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cube meets the degree condition while its square facets violate triangularity.",
+      "clause": "first",
+      "conclusion": "Counting edge incidences twice gives three times the facet count for triangular facets and three times the vertex count for cubic graphs.",
+      "definitions": "Triangular faces force the upper bound on the facet count to be tight.",
+      "dependencies": "The incidence filter compares nested exposed faces in the original hull.",
+      "hypotheses": "Triangular facets and degree three vertices are separate hypotheses.",
+      "nonvacuity": "A coordinate simplex gives an actual hull with full affine dimension.",
+      "quantifiers": "Both implications apply separately to every solid three dimensional hull.",
+      "scope_and_credit": "The first section of math/0204007v3 lists the same equality directions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cube meets the degree condition while its square facets violate triangularity.",
+      "clause": "second",
+      "conclusion": "Counting edge incidences twice gives three times the facet count for triangular facets and three times the vertex count for cubic graphs.",
+      "definitions": "Degree three forces equality in the dual vertex bound.",
+      "dependencies": "The incidence filter compares nested exposed faces in the original hull.",
+      "hypotheses": "Triangular facets and degree three vertices are separate hypotheses.",
+      "nonvacuity": "A coordinate simplex gives an actual hull with full affine dimension.",
+      "quantifiers": "Both implications apply separately to every solid three dimensional hull.",
+      "scope_and_credit": "The first section of math/0204007v3 lists the same equality directions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "09793e700911c2614ad448c0ff2e658da92b2644868e6b9e8f8ef49d5146acc3",
+  "repository": "lean4human/L4H-20261216-061628-A11A-EqualityInSteinitzFaceBounds",
+  "reviewer_operation": "site-review-fH8TzWiu4kqWjg8hPEW_VVHcCEJR1UZfXK8bOPE37Pg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Counting edge incidences twice gives three times the facet count for triangular facets and three times the vertex count for cubic graphs. Substituting in Euler gives the two equalities in precisely the printed directions.",
+  "source_digest": "b2f3ac7555b2a33464188d242fd6ed34dd58a6c363e9913b15320042e950729b",
+  "target_id": "proposition"
+}
