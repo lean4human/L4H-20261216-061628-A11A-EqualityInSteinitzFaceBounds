@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "cd46a7ed23f001e2dfe3961f4239e0a6c36f6b6bf8a3bc5348757f84676a26e3",
-      "source": {
-        "revision": "2b64a88095db7935f8f8bfd407ad53622cc087f0",
-        "path": "README.md",
-        "sha256": "b2f3ac7555b2a33464188d242fd6ed34dd58a6c363e9913b15320042e950729b",
-        "authors": [
-          "Ernst Steinitz"
-        ],
-        "locator": "Open Problem Garden, node 316, Discussion, two cases of equality",
-        "prior_credit": "Ziegler attributes the extremal cases to Ernst Steinitz. The Garden states the two implications in the forward direction."
-      },
       "reading": {
         "en": {
           "statement": "For a convex three-polytope with $v$ vertices and $f$ facets, triangular facets throughout imply $f+4=2v$. Degree three at every vertex implies $v+4=2f$.",
@@ -35,7 +23,43 @@
           "title": "三维多胞体两条面数界的等号情形",
           "value": "条件描述同一个多胞体中的关联关系，结论判定哪条界取等号。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The two antecedents can hold together.",
+        "correspondence": {
+          "conclusion": "All triangular facets imply the first equality. Degree three throughout implies the second.",
+          "correspondence": "Incidence is comparability. The two dimensions differ, so only the lower dimensional face can lie in the higher one.",
+          "definitions": "A face is represented by the full subset of generators on a supporting plane. Every proper face of a polytope is exposed. Its generators span that face by convex combinations, so distinct faces give distinct subsets even with redundant generators. The dimension is the dimension of the span of differences. A vertex is a zero-dimensional face. In dimension three facets have dimension two and edges dimension one.",
+          "hypotheses": "The two implications are independent.",
+          "reviewer": "site-review-fH8TzWiu4kqWjg8hPEW_VVHcCEJR1UZfXK8bOPE37Pg",
+          "scope": "The reference to Euler identifies the first equation in the preceding point.",
+          "source_statement": "For a convex three-polytope with $v$ vertices and $f$ facets, triangular facets throughout imply $f+4=2v$. Degree three at every vertex implies $v+4=2f$."
+        },
+        "dependencies": "Face incidence is inclusion of supporting traces.",
+        "domains": "Convex three-polytopes with no restriction on generator redundancy.",
+        "evidence": {
+          "audit_sha256": "42aed3c180fe674c861b4fc0a536fce5f3b8374ef40769b2b821980fce6e88c1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "09793e700911c2614ad448c0ff2e658da92b2644868e6b9e8f8ef49d5146acc3"
+        },
+        "nonvacuity": "The tetrahedron attains both bounds. The cube has degree three everywhere.",
+        "preparer": "site-publication-2b64a88095db7935f8f8bfd407ad53622cc087f0",
+        "reviewer": "site-review-fH8TzWiu4kqWjg8hPEW_VVHcCEJR1UZfXK8bOPE37Pg",
+        "source_sha256": "b2f3ac7555b2a33464188d242fd6ed34dd58a6c363e9913b15320042e950729b",
+        "target_digest": "cd46a7ed23f001e2dfe3961f4239e0a6c36f6b6bf8a3bc5348757f84676a26e3"
+      },
+      "source": {
+        "authors": [
+          "Ernst Steinitz"
+        ],
+        "locator": "Open Problem Garden, node 316, Discussion, two cases of equality",
+        "path": "README.md",
+        "prior_credit": "Ziegler attributes the extremal cases to Ernst Steinitz. The Garden states the two implications in the forward direction.",
+        "revision": "2b64a88095db7935f8f8bfd407ad53622cc087f0",
+        "sha256": "b2f3ac7555b2a33464188d242fd6ed34dd58a6c363e9913b15320042e950729b"
+      },
+      "state": "ready",
+      "target_digest": "cd46a7ed23f001e2dfe3961f4239e0a6c36f6b6bf8a3bc5348757f84676a26e3"
     }
   }
 }
